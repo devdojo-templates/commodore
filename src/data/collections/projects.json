@@ -1,0 +1,114 @@
+[
+    {
+        "line": "10",
+        "name": "Tails",
+        "tag": "Builder",
+        "description": "A drag-and-drop page builder for Tailwind CSS — design full pages right in the browser.",
+        "href": "https://devdojo.com/tails",
+        "category": "current"
+    },
+    {
+        "line": "20",
+        "name": "Wave",
+        "tag": "Starter kit",
+        "description": "An open-source SaaS starter kit with auth, billing, and a blog already wired in.",
+        "href": "https://devdojo.com/wave",
+        "category": "current"
+    },
+    {
+        "line": "30",
+        "name": "Pines",
+        "tag": "UI library",
+        "description": "An Alpine and Tailwind UI library — copy the component, paste it, ship it.",
+        "href": "https://devdojo.com/pines",
+        "category": "current"
+    },
+    {
+        "line": "40",
+        "name": "MarkdownX",
+        "tag": "Editor",
+        "description": "A WYSIWYG markdown editor that feels as good to type in as it looks to read.",
+        "href": "https://devdojo.com/markdownx",
+        "category": "current"
+    },
+    {
+        "line": "50",
+        "name": "Static",
+        "tag": "Generator",
+        "description": "A simple static site generator — HTML in, website out, nothing to configure.",
+        "href": "https://static.devdojo.com",
+        "category": "current"
+    },
+    {
+        "line": "60",
+        "name": "Genesis",
+        "tag": "Starter kit",
+        "description": "A Laravel starter kit with everything wired up for your next big idea.",
+        "href": "https://github.com/thedevdojo/genesis",
+        "category": "current"
+    },
+    {
+        "line": "70",
+        "name": "DevDojo",
+        "tag": "Community",
+        "description": "The developer community where all of these projects live and grow.",
+        "href": "https://devdojo.com",
+        "category": "current"
+    },
+    {
+        "line": "10",
+        "name": "Aria",
+        "tag": "Template",
+        "description": "A crisp personal-site template with a focus on typography.",
+        "href": "https://github.com/site-templates/aria",
+        "category": "design"
+    },
+    {
+        "line": "20",
+        "name": "Box",
+        "tag": "Template",
+        "description": "A boxed-in portfolio design that keeps everything in its place.",
+        "href": "https://github.com/site-templates/box",
+        "category": "design"
+    },
+    {
+        "line": "30",
+        "name": "Commodore",
+        "tag": "Template",
+        "description": "The retro blog design you are looking at right now. Very meta.",
+        "href": "https://github.com/site-templates/commodore",
+        "category": "design"
+    },
+    {
+        "line": "40",
+        "name": "Dash",
+        "tag": "Template",
+        "description": "A dashboard-flavored design for the metrics-minded.",
+        "href": "https://github.com/static-templates/dash",
+        "category": "design"
+    },
+    {
+        "line": "50",
+        "name": "Echo",
+        "tag": "Template",
+        "description": "A minimal blog design with room for your words to breathe.",
+        "href": "https://github.com/static-templates/echo",
+        "category": "design"
+    },
+    {
+        "line": "60",
+        "name": "Blog",
+        "tag": "Template",
+        "description": "A classic blog layout that gets out of the way of the writing.",
+        "href": "https://github.com/site-templates/blog",
+        "category": "design"
+    },
+    {
+        "line": "70",
+        "name": "Stone",
+        "tag": "Template",
+        "description": "A solid, grounded design for long-form writing.",
+        "href": "https://github.com/site-templates/stone",
+        "category": "design"
+    }
+]

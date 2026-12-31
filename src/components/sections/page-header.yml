@@ -1,0 +1,17 @@
+title: Page header
+description: The interior-page opener — a LOAD command at the READY. prompt, headline, and optional context line
+fields:
+    eyebrow:
+        type: text
+        label: LOAD command
+        description: The line typed at the READY. prompt, cursor included.
+        default: "LOAD “PAGE”,8,1"
+    heading:
+        type: text
+        label: Heading
+        default: "Page heading"
+    body:
+        type: textarea
+        label: Supporting copy
+        description: Leave empty to hide.
+        default: ""

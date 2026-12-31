@@ -1,0 +1,419 @@
+/*
+    Commodore — the screen, the border, and the motion system.
+
+    This file is inlined right after Tailwind by @vite in the layout, so
+    everything here applies to every page. The @theme tokens become real
+    Tailwind utilities: bg-canvas, text-ink, text-muted, border-line,
+    bg-panel, bg-frame, font-display, and so on.
+*/
+
+@theme {
+    /* IBM Plex Mono carries every word; Press Start 2P is the pixel display face. */
+    --font-sans: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --font-display: 'Press Start 2P', 'IBM Plex Mono', ui-monospace, monospace;
+
+    /* The screen — the classic C64 blue, with panels raised one shade */
+    --color-canvas: #40318D;
+    --color-panel: #473799;
+    --color-raised: #4F3FA6;
+    --color-line: #5C4DB2;
+
+    /* The border — the machine's light periwinkle. Edges and fills, never small text. */
+    --color-frame: #7869C4;
+    --color-accent: #7869C4;
+
+    /* Text — lighter than the hardware ever managed, so reading is effortless */
+    --color-ink: #F2F0FF;
+    --color-muted: #C4BCF1;
+    --color-faint: #A79BE4;
+
+    /* One easing for everything interactive: fast in, long soft settle */
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* The border thickness — the one number the whole frame system hangs off. */
+:root {
+    --frame-w: 10px;
+}
+
+@media (min-width: 640px) {
+    :root {
+        --frame-w: 14px;
+    }
+}
+
+/* Cross-page navigation fades — flipping pages feels like the same machine redrawing. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: ease;
+}
+
+/* Periwinkle behind everything, so overscroll rubber-banding shows the border color. */
+html {
+    background-color: var(--color-frame);
+    scrollbar-color: var(--color-frame) var(--color-canvas);
+}
+
+/* One stray wide element must never give the whole page a sideways scroll. */
+body {
+    overflow-x: clip;
+}
+
+/* Selection inverts, exactly like a C64 cursor sweeping over text. */
+::selection {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+}
+
+/*
+    The monitor frame: a fixed periwinkle border the content scrolls behind,
+    plus a whisper of CRT scanlines. Both are pure decoration — pointer events
+    pass straight through, and the scanlines bow out for high-contrast users.
+*/
+.c64-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    border: var(--frame-w) solid var(--color-frame);
+    pointer-events: none;
+}
+
+.c64-scanlines {
+    position: fixed;
+    inset: var(--frame-w);
+    z-index: 70;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(16, 10, 54, 0.07) 0px,
+        rgba(16, 10, 54, 0.07) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+@media (prefers-contrast: more) {
+    .c64-scanlines {
+        display: none;
+    }
+}
+
+/*
+    The header sits just inside the frame. It rests transparent over the boot
+    screen; once content scrolls underneath, main.js sets data-scrolled and it
+    firms up into a solid, slightly darker band.
+*/
+#header {
+    position: fixed;
+    top: var(--frame-w);
+    right: var(--frame-w);
+    left: var(--frame-w);
+    z-index: 60;
+    transition: background-color 0.3s ease;
+}
+
+#header[data-scrolled],
+.menu-open #header {
+    background-color: color-mix(in oklab, var(--color-canvas) 92%, black);
+}
+
+/* The mobile menu panel — drops down under the bar as a solid blue sheet. */
+[data-mobile-panel] {
+    opacity: 0;
+    translate: 0 -8px;
+    visibility: hidden;
+    transition:
+        opacity 0.26s var(--ease-out-quart),
+        translate 0.26s var(--ease-out-quart),
+        visibility 0s linear 0.26s;
+}
+
+.menu-open [data-mobile-panel] {
+    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+    transition:
+        opacity 0.3s var(--ease-out-quart),
+        translate 0.3s var(--ease-out-quart),
+        visibility 0s;
+}
+
+.menu-open {
+    overflow: hidden;
+}
+
+/*
+    The blinking block cursor — the soul of the whole template. steps() keeps
+    it a hard on/off flash, never a fade. Sized in em so it scales with
+    whatever text it follows.
+*/
+.cursor-blink {
+    display: inline-block;
+    width: 0.62em;
+    height: 1.05em;
+    transform: translateY(0.18em);
+    background-color: currentColor;
+    animation: c64-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes c64-blink {
+    0%, 50% {
+        opacity: 1;
+    }
+
+    50.01%, 100% {
+        opacity: 0;
+    }
+}
+
+/*
+    8-bit buttons: a hard offset shadow instead of a soft one, and the whole
+    button presses down into it on hover and click.
+*/
+.px-btn {
+    box-shadow: 4px 4px 0 0 rgba(19, 12, 61, 0.55);
+    transition: translate 0.15s var(--ease-out-quart), box-shadow 0.15s var(--ease-out-quart), background-color 0.2s ease, color 0.2s ease;
+}
+
+.px-btn:hover {
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 0 rgba(19, 12, 61, 0.55);
+}
+
+.px-btn:active {
+    translate: 4px 4px;
+    box-shadow: 0 0 0 0 rgba(19, 12, 61, 0.55);
+}
+
+/* The little rainbow badge from the machine's faceplate — brand and footer only. */
+.badge-stripes {
+    display: inline-block;
+    width: 0.85rem;
+    height: 1.2rem;
+    flex-shrink: 0;
+    background: linear-gradient(
+        to bottom,
+        #d70101 0% 20%,
+        #f48400 20% 40%,
+        #f1d801 40% 60%,
+        #4abb1f 60% 80%,
+        #246cd7 80% 100%
+    );
+}
+
+/*
+    The reveal system. main.js adds .js to <html> before first paint, then an
+    IntersectionObserver flips .is-visible as each [data-reveal] element scrolls
+    into view. Without JavaScript nothing is ever hidden. No blur here — pixels
+    stay crisp; things simply settle into place.
+*/
+.js [data-reveal] {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+        opacity 0.6s var(--ease-out-quart),
+        translate 0.6s var(--ease-out-quart);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.reveal-1 { --reveal-delay: 90ms; }
+.reveal-2 { --reveal-delay: 180ms; }
+.reveal-3 { --reveal-delay: 270ms; }
+.reveal-4 { --reveal-delay: 360ms; }
+.reveal-5 { --reveal-delay: 450ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+
+    .cursor-blink {
+        animation: none;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+}
+
+/*
+    Long-form typography for the writings, tuned for mono type on the blue
+    screen. Applied via class="prose" on the article body.
+*/
+.prose {
+    color: color-mix(in oklab, var(--color-ink) 86%, var(--color-canvas));
+    font-size: 0.9375rem;
+    line-height: 1.9;
+}
+
+.prose > * + * {
+    margin-top: 1.6em;
+}
+
+.prose p.lead {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.85;
+}
+
+/* Headings wear their markdown on purpose. */
+.prose h2 {
+    margin-top: 2.5em;
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.prose h2::before {
+    content: '## ';
+    color: var(--color-frame);
+}
+
+.prose h3 {
+    margin-top: 2em;
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.prose h3::before {
+    content: '### ';
+    color: var(--color-frame);
+}
+
+/* Links invert like a cursor selection when you hover them. */
+.prose a {
+    color: var(--color-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-frame);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.prose a:hover {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+    text-decoration-color: transparent;
+}
+
+.prose strong {
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.prose em {
+    color: var(--color-ink);
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.5em;
+}
+
+.prose ul {
+    list-style: square;
+}
+
+.prose ol {
+    list-style: decimal;
+}
+
+.prose li {
+    margin-top: 0.6em;
+    padding-left: 0.3em;
+}
+
+.prose li::marker {
+    color: var(--color-frame);
+    font-weight: 700;
+}
+
+.prose blockquote {
+    margin-top: 2em;
+    margin-bottom: 2em;
+    border-left: 4px solid var(--color-frame);
+    background-color: var(--color-panel);
+    padding: 1.1em 1.4em;
+    color: var(--color-ink);
+    font-style: italic;
+}
+
+.prose blockquote p {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.prose blockquote cite {
+    display: block;
+    margin-top: 0.9em;
+    font-size: 0.8125rem;
+    font-style: normal;
+    color: var(--color-muted);
+}
+
+.prose code {
+    font-size: 0.875em;
+    color: var(--color-ink);
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
+    padding: 0.15em 0.4em;
+}
+
+.prose pre {
+    background-color: var(--color-panel);
+    border: 2px solid var(--color-line);
+    padding: 1.25em 1.5em;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+.prose pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+}
+
+.prose hr {
+    margin-top: 3em;
+    margin-bottom: 3em;
+    border: 0;
+    border-top: 2px solid var(--color-line);
+}
+
+.prose img {
+    border: 2px solid var(--color-line);
+}
+
+.prose figcaption {
+    margin-top: 0.9em;
+    font-size: 0.8125rem;
+    color: var(--color-faint);
+    text-align: center;
+}

@@ -1,0 +1,21 @@
+title: Projects listing
+description: A grid of projects from the projects collection, filtered to one category — like a BASIC program listing
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Current projects"
+    body:
+        type: textarea
+        label: Supporting copy
+        description: Leave empty to hide.
+        default: ""
+    category:
+        type: text
+        label: Category filter
+        description: Shows only collection items whose category matches (e.g. current, design).
+        default: "current"
+    runText:
+        type: text
+        label: Card link text
+        default: "Run"

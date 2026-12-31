@@ -1,0 +1,15 @@
+<!--
+    The writings index — served at "/writings". The list comes from
+    src/data/collections/posts.json; each post is a real page under
+    pages/post/{slug}.html — add the page, then add its entry there.
+-->
+<LayoutsMain title="Writings" description="Every post on the blog — notes on building for the web, brewing coffee, and keeping vintage machines alive.">
+
+    <SectionsPageHeader
+        eyebrow="LOAD “WRITINGS”,8,1"
+        heading="Everything I have written"
+        body="Notes on code, coffee, and computers old enough to vote — newest first, all of it saved to disk." />
+
+    <SectionsPostIndex :items="posts" />
+
+</LayoutsMain>

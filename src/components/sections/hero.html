@@ -1,0 +1,40 @@
+<Props
+    bootLineOne="**** Commodore 64 Basic V2 ****"
+    bootLineTwo="64K RAM System · 38911 Basic Bytes Free"
+    loadCommand="LOAD “HOME”,8,1"
+    heading="Code. Coffee. Old computers."
+    body="Hi, I’m Tony — welcome to my corner of the internet. I build things for the web, chase the perfect pour-over, and keep a 1982 breadbin alive on my desk. The cursor is blinking; make yourself at home."
+    primaryText="Run projects"
+    primaryLink="/projects"
+    secondaryText="List writings"
+    secondaryLink="/writings"
+/>
+<!--
+    The boot screen. The two centered lines and the LOAD command play back the
+    machine powering on, then your actual introduction takes over. Everything
+    is editable — rename the LOAD command, rewrite the greeting, repoint the
+    buttons. The blinking cursor is pure CSS and free of charge.
+-->
+<section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <div class="mx-auto w-full max-w-3xl px-6">
+
+        <!-- Power on -->
+        <div class="text-[11px]/6 font-medium tracking-[0.08em] uppercase sm:text-[13px]/7">
+            <p class="text-center text-muted" data-reveal>{bootLineOne}</p>
+            <p class="reveal-1 mt-1.5 text-center text-faint" data-reveal>{bootLineTwo}</p>
+            <p class="reveal-2 mt-8 font-bold text-ink" data-reveal>Ready.</p>
+            <p class="reveal-3 mt-1.5 font-bold text-ink" data-reveal>{loadCommand} <span class="cursor-blink" aria-hidden="true"></span></p>
+        </div>
+
+        <!-- The program loads -->
+        <h1 class="reveal-4 mt-14 max-w-[24ch] font-display text-[1.375rem]/relaxed text-balance text-ink uppercase sm:mt-16 sm:text-3xl/relaxed" data-reveal>{heading}</h1>
+
+        <p class="reveal-5 mt-8 max-w-[56ch] text-[15px]/8 text-pretty text-muted" data-reveal>{body}</p>
+
+        <div class="reveal-5 mt-12 flex flex-wrap items-center gap-5" data-reveal>
+            <a href="{primaryLink}" class="px-btn bg-ink px-6 py-3 text-xs font-bold tracking-[0.18em] text-canvas uppercase">{primaryText}</a>
+            <a href="{secondaryLink}" class="px-btn border-2 border-ink px-6 py-3 text-xs font-bold tracking-[0.18em] text-ink uppercase transition-colors duration-200 hover:bg-ink hover:text-canvas">{secondaryText}</a>
+        </div>
+
+    </div>
+</section>

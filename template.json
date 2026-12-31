@@ -1,0 +1,17 @@
+{
+    "name": "Commodore",
+    "dialect": "html",
+    "description": "A Commodore 64 love letter of a personal blog — a periwinkle screen frame, a booting READY. prompt with a blinking cursor, pixel-type headings, and BASIC-listing project pages on the classic blue.",
+    "icon": "🕹️",
+    "repo": "https://github.com/devdojo-templates/commodore",
+    "order": 12,
+    "category": "personal",
+    "theme": "dark",
+    "accent": "#7869C4",
+    "pages": [
+        "Home",
+        "Writings",
+        "Projects",
+        "Now"
+    ]
+}

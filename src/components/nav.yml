@@ -1,0 +1,18 @@
+# The visual editor's contract for components/nav.html — these fields
+# surface under the Layout tab. Field names are camelCase, matching the props
+# they fill.
+title: Navigation
+description: The site-wide top bar — rainbow badge, brand, menu links, and the one action button
+fields:
+    brand:
+        type: text
+        label: Brand name
+        default: "Commodore"
+    ctaText:
+        type: text
+        label: Button text
+        default: "Say hi"
+    ctaLink:
+        type: url
+        label: Button link
+        default: "https://twitter.com/tnylea"

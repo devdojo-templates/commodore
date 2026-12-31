@@ -1,0 +1,40 @@
+<Props
+    heading="Current projects"
+    body=""
+    category="current"
+    runText="Run"
+    items
+/>
+<!--
+    A BASIC program listing of projects, read from
+    src/data/collections/projects.json. The category attribute picks
+    which group this instance shows — each item in the collection carries a
+    matching category key — so one collection can feed several listings.
+-->
+<section class="py-12 sm:py-14">
+    <div class="mx-auto w-full max-w-3xl px-6">
+
+        <div data-reveal>
+            <h2 class="font-display text-base/relaxed text-ink uppercase sm:text-lg/relaxed">{heading}</h2>
+            <If body>
+                <p class="mt-4 max-w-[58ch] text-sm/7 text-muted">{body}</p>
+            </If>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <Foreach items="item">
+                <Continue condition="item.category != category" />
+                <a href="{item.href}" target="_blank" rel="noopener" class="group flex flex-col border-2 border-line bg-panel p-6 transition-colors duration-200 hover:border-frame" data-reveal>
+                    <span class="flex items-baseline justify-between gap-4">
+                        <span class="font-display text-[10px] text-faint" aria-hidden="true">{item.line}</span>
+                        <span class="font-display text-[8px] tracking-wide text-faint uppercase">{item.tag}</span>
+                    </span>
+                    <span class="mt-5 text-base font-bold tracking-[0.06em] text-ink uppercase">{item.name}</span>
+                    <span class="mt-2.5 text-[13px]/6 text-muted">{item.description}</span>
+                    <span class="mt-auto pt-6 text-[11px] font-bold tracking-[0.2em] text-faint uppercase transition-colors duration-200 group-hover:text-ink">{runText} →</span>
+                </a>
+            </Foreach>
+        </div>
+
+    </div>
+</section>

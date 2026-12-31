@@ -1,0 +1,52 @@
+<Props
+    title=""
+    description=""
+    date=""
+    readTime=""
+    image=""
+    imageAlt=""
+/>
+<!--
+    The shared chrome for a writing: a GOTO back to the index, the date line,
+    a pixel-type title, the summary, an optional cover photo, then your words.
+    Write the body as plain HTML in the slot; src/css/site.css styles it
+    via the .prose class. Leave image empty to publish without a cover.
+-->
+<LayoutsMain :title="title" :description="description">
+
+    <article class="relative pt-32 pb-20 sm:pt-40 sm:pb-28">
+        <div class="mx-auto w-full max-w-3xl px-6">
+
+            <div data-reveal>
+                <a href="/writings" class="inline-block text-[11px] font-bold tracking-[0.2em] text-faint uppercase transition-colors duration-150 hover:bg-ink hover:text-canvas">← GOTO Writings</a>
+            </div>
+
+            <p class="reveal-1 mt-10 text-[11px] font-semibold tracking-[0.2em] text-faint uppercase" data-reveal>
+                {date}
+                <If readTime>
+                    <span aria-hidden="true"> · </span>{readTime}
+                </If>
+            </p>
+
+            <h1 class="reveal-1 mt-6 font-display text-xl/relaxed text-balance text-ink uppercase sm:text-2xl/relaxed" data-reveal>{title}</h1>
+
+            <p class="reveal-2 mt-7 max-w-[58ch] text-[15px]/8 text-pretty text-muted" data-reveal>{description}</p>
+
+            <If image>
+                <img src="{image}" alt="{imageAlt}" class="reveal-3 mt-12 aspect-[16/9] w-full border-2 border-line object-cover shadow-[8px_8px_0_0_rgba(19,12,61,0.45)]" data-reveal>
+            </If>
+
+            <div class="prose reveal-4 mt-14 max-w-[68ch]" data-reveal>
+                <Slot />
+            </div>
+
+            <!-- The prompt returns when the program ends -->
+            <div class="mt-16 border-t-2 border-line pt-8" data-reveal>
+                <p class="text-[13px] font-semibold tracking-[0.15em] text-muted uppercase">Ready. <span class="cursor-blink" aria-hidden="true"></span></p>
+                <a href="/writings" class="mt-4 inline-block text-[11px] font-bold tracking-[0.2em] text-faint uppercase transition-colors duration-150 hover:bg-ink hover:text-canvas">List more writings →</a>
+            </div>
+
+        </div>
+    </article>
+
+</LayoutsMain>

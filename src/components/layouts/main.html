@@ -1,0 +1,44 @@
+<Props title="Home" description="" />
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{title} · Commodore</title>
+    <meta name="description" content="{description}">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- Press Start 2P is the pixel display face, used sparingly; IBM Plex Mono carries every word of body copy. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Loads Tailwind and inlines src/css/site.css (the Commodore palette + frame + motion system) -->
+    <Vite src="src/css/site.css" />
+
+    <!-- Flag JS support before first paint so scroll reveals never flash (see main.js) -->
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="/js/main.js" defer></script>
+</head>
+<body class="min-h-dvh bg-canvas font-mono text-ink antialiased" data-instant-navigation>
+
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-8 focus:left-8 focus:z-[90] focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:tracking-widest focus:text-canvas focus:uppercase">Skip to content</a>
+
+    <!-- The site-wide nav. Edit it once in components/nav.html, it updates everywhere. -->
+    <Nav/>
+
+    <!-- The fixed header floats over this; each page's opening section carries its own top padding. -->
+    <main id="content" class="relative">
+        <Slot />
+    </main>
+
+    <Footer/>
+
+    <!-- The monitor: a periwinkle border framing every page, plus a whisper of scanlines. Pure decoration — clicks pass straight through. -->
+    <div class="c64-frame" aria-hidden="true"></div>
+    <div class="c64-scanlines" aria-hidden="true"></div>
+
+</body>
+</html>

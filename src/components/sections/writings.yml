@@ -1,0 +1,23 @@
+title: Latest writings
+description: The newest posts from the posts collection, capped at a limit — heading, list, and a link to the full index
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Disk directory"
+    heading:
+        type: text
+        label: Heading
+        default: "Latest writings"
+    allText:
+        type: text
+        label: Index link text
+        default: "List all"
+    allLink:
+        type: url
+        label: Index link
+        default: "/writings"
+    limit:
+        type: text
+        label: How many posts to show
+        default: "3"

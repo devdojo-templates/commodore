@@ -1,0 +1,31 @@
+title: Not found
+description: The 404 screen — a BASIC error line, the READY. prompt, and two ways forward
+fields:
+    errorLine:
+        type: text
+        label: Error line
+        default: "?FILE NOT FOUND ERROR"
+    heading:
+        type: text
+        label: Heading
+        default: "This page never made it to disk."
+    body:
+        type: textarea
+        label: Supporting copy
+        default: "Whatever used to live at this address has been moved, renamed, or was never saved in the first place. The prompt is still yours, though."
+    primaryText:
+        type: text
+        label: Primary button text
+        default: "Return home"
+    primaryLink:
+        type: url
+        label: Primary button link
+        default: "/"
+    secondaryText:
+        type: text
+        label: Secondary button text
+        default: "List writings"
+    secondaryLink:
+        type: url
+        label: Secondary button link
+        default: "/writings"

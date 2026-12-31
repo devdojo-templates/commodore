@@ -1,0 +1,39 @@
+title: Readout
+description: A three-cell status strip — what you're doing now, your latest project, and how to reach you
+fields:
+    labelOne:
+        type: text
+        label: First label
+        default: "Now"
+    valueOne:
+        type: text
+        label: First value
+        default: "Rebuilding a real Commodore 64"
+    linkOne:
+        type: url
+        label: First link
+        default: "/now"
+    labelTwo:
+        type: text
+        label: Second label
+        default: "Latest project"
+    valueTwo:
+        type: text
+        label: Second value
+        default: "Static — a simple site generator"
+    linkTwo:
+        type: url
+        label: Second link
+        default: "/projects"
+    labelThree:
+        type: text
+        label: Third label
+        default: "Status"
+    valueThree:
+        type: text
+        label: Third value
+        default: "READY. Always up for a chat"
+    linkThree:
+        type: url
+        label: Third link
+        default: "https://twitter.com/tnylea"

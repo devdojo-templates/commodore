@@ -1,0 +1,43 @@
+# The visual editor's contract for sections/hero.html: each field maps
+# to a prop in the component's props. Defaults fill any attribute the page
+# doesn't pass. Field names are camelCase, matching the props they fill.
+title: Hero
+description: The boot screen — the power-on lines, the READY. prompt, your greeting, and two actions
+fields:
+    bootLineOne:
+        type: text
+        label: Boot line one
+        default: "**** Commodore 64 Basic V2 ****"
+    bootLineTwo:
+        type: text
+        label: Boot line two
+        default: "64K RAM System · 38911 Basic Bytes Free"
+    loadCommand:
+        type: text
+        label: LOAD command
+        description: The line typed at the READY. prompt, cursor included.
+        default: "LOAD “HOME”,8,1"
+    heading:
+        type: text
+        label: Heading
+        default: "Code. Coffee. Old computers."
+    body:
+        type: textarea
+        label: Introduction
+        default: "Hi, I’m Tony — welcome to my corner of the internet. I build things for the web, chase the perfect pour-over, and keep a 1982 breadbin alive on my desk. The cursor is blinking; make yourself at home."
+    primaryText:
+        type: text
+        label: Primary button text
+        default: "Run projects"
+    primaryLink:
+        type: url
+        label: Primary button link
+        default: "/projects"
+    secondaryText:
+        type: text
+        label: Secondary button text
+        default: "List writings"
+    secondaryLink:
+        type: url
+        label: Secondary button link
+        default: "/writings"

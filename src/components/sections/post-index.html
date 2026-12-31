@@ -1,0 +1,33 @@
+<Props
+    linkText="Load article"
+    items
+/>
+<!--
+    The full writings index, read from src/data/collections/posts.json.
+    Every entry gets its number, date, summary, and cover photo. Add a post by
+    dropping its page into pages/post/ and its entry into the collection.
+-->
+<section id="post-index" class="py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-3xl px-6">
+        <div class="border-t-2 border-line">
+
+            <Foreach items="item">
+                <a href="{item.href}" class="group grid gap-6 border-b-2 border-line py-10 md:grid-cols-[1fr_15rem] md:gap-10" data-reveal>
+                    <div class="flex flex-col items-start">
+                        <p class="flex items-baseline gap-4 text-[11px] font-semibold tracking-[0.15em] text-faint uppercase">
+                            <span class="font-display text-[10px]" aria-hidden="true">{item.num}</span>
+                            <span>{item.date} · {item.readTime}</span>
+                        </p>
+                        <h2 class="mt-4">
+                            <span class="-mx-1 inline px-1 text-lg/8 font-bold text-ink transition-colors duration-150 group-hover:bg-ink group-hover:text-canvas">{item.title}</span>
+                        </h2>
+                        <p class="mt-3 max-w-[58ch] text-sm/7 text-muted">{item.description}</p>
+                        <p class="mt-auto pt-6 text-[11px] font-bold tracking-[0.2em] text-faint uppercase transition-colors duration-200 group-hover:text-ink">{linkText} →</p>
+                    </div>
+                    <img src="{item.image}" alt="{item.imageAlt}" class="aspect-[16/10] w-full border-2 border-line object-cover transition-transform duration-300 group-hover:-translate-y-1 max-md:order-first" loading="lazy">
+                </a>
+            </Foreach>
+
+        </div>
+    </div>
+</section>

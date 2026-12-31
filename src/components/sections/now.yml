@@ -1,0 +1,43 @@
+title: Now
+description: Three short chapters about the present — side projects, life, and how to stay in touch — with a photo in between
+fields:
+    headingOne:
+        type: text
+        label: First heading
+        default: "Some side projects"
+    bodyOne:
+        type: textarea
+        label: First paragraph
+        default: "I’ve been finding an interest in retro computers lately. Most recently I rebuilt my own Commodore 64 from spare parts — new capacitors, a recapped power supply, and a very patient soldering iron. It’s the machine this whole site is dressed up as."
+    image:
+        type: image
+        label: Photo
+        default: "/images/commodore.jpg"
+    imageAlt:
+        type: text
+        label: Photo alt text
+        default: "A restored Commodore 64 computer on a desk"
+    headingTwo:
+        type: text
+        label: Second heading
+        default: "My family"
+    bodyTwo:
+        type: textarea
+        label: Second paragraph
+        default: "When I’m not coaxing forty-year-old hardware back to life, I’m hanging out with my family. They tolerate the beeping remarkably well, and the kids think the datasette is a toaster for tiny bread."
+    headingThree:
+        type: text
+        label: Third heading
+        default: "Stay in touch"
+    bodyThree:
+        type: textarea
+        label: Third paragraph
+        default: "The best way to hear about the latest things going on in my life is to follow along on X — new writings, new projects, and the occasional photo of a chip that finally works."
+    linkText:
+        type: text
+        label: Link text
+        default: "Follow @tnylea →"
+    linkHref:
+        type: url
+        label: Link
+        default: "https://twitter.com/tnylea"

@@ -1,0 +1,7 @@
+title: Writings index
+description: Every post from the posts collection — number, date, summary, and cover photo
+fields:
+    linkText:
+        type: text
+        label: Read link text
+        default: "Load article"

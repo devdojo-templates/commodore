@@ -1,0 +1,32 @@
+<Props
+    errorLine="?FILE NOT FOUND ERROR"
+    heading="This page never made it to disk."
+    body="Whatever used to live at this address has been moved, renamed, or was never saved in the first place. The prompt is still yours, though."
+    primaryText="Return home"
+    primaryLink="/"
+    secondaryText="List writings"
+    secondaryLink="/writings"
+/>
+<!--
+    The not-found screen, delivered the way the machine would: a BASIC error,
+    the READY. prompt, and two ways forward.
+-->
+<section class="relative flex min-h-[70vh] items-center pt-24 pb-16">
+    <div class="mx-auto w-full max-w-3xl px-6">
+
+        <div class="text-[11px]/6 font-medium tracking-[0.08em] uppercase sm:text-[13px]/7" data-reveal>
+            <p class="font-bold text-ink">{errorLine}</p>
+            <p class="mt-1.5 font-bold text-ink">Ready. <span class="cursor-blink" aria-hidden="true"></span></p>
+        </div>
+
+        <h1 class="reveal-1 mt-10 max-w-[24ch] font-display text-xl/relaxed text-balance text-ink uppercase sm:text-2xl/relaxed" data-reveal>{heading}</h1>
+
+        <p class="reveal-2 mt-7 max-w-[54ch] text-[15px]/8 text-pretty text-muted" data-reveal>{body}</p>
+
+        <div class="reveal-3 mt-12 flex flex-wrap items-center gap-5" data-reveal>
+            <a href="{primaryLink}" class="px-btn bg-ink px-6 py-3 text-xs font-bold tracking-[0.18em] text-canvas uppercase">{primaryText}</a>
+            <a href="{secondaryLink}" class="px-btn border-2 border-ink px-6 py-3 text-xs font-bold tracking-[0.18em] text-ink uppercase transition-colors duration-200 hover:bg-ink hover:text-canvas">{secondaryText}</a>
+        </div>
+
+    </div>
+</section>

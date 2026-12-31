@@ -1,0 +1,25 @@
+<!--
+    The projects page — served at "/projects". Both listings read from
+    src/data/collections/projects.json; the category attribute picks
+    which group each one shows.
+-->
+<LayoutsMain title="Projects" description="Tools, starter kits, and website designs — the things I build when the coffee is good and the soldering iron is cool.">
+
+    <SectionsPageHeader
+        eyebrow="LOAD “PROJECTS”,8,1"
+        heading="My latest projects"
+        body="Tools, kits, and experiments — every one of them open in a tab somewhere. Pick a line number and hit RUN." />
+
+    <SectionsProjects
+        :items="projects"
+        heading="Current projects"
+        category="current" />
+
+    <SectionsProjects
+        :items="projects"
+        heading="Website designs"
+        body="Free site templates I have designed — clone one, make it yours."
+        category="design"
+        runText="Load" />
+
+</LayoutsMain>

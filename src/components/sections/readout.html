@@ -1,0 +1,41 @@
+<Props
+    labelOne="Now"
+    valueOne="Rebuilding a real Commodore 64"
+    linkOne="/now"
+    labelTwo="Latest project"
+    valueTwo="Static — a simple site generator"
+    linkTwo="/projects"
+    labelThree="Status"
+    valueThree="READY. Always up for a chat"
+    linkThree="https://twitter.com/tnylea"
+/>
+<!--
+    A three-cell status readout — like peeking at the machine's memory. Each
+    cell is a label, a value, and a link; point them wherever life currently
+    points.
+-->
+<section id="readout" class="py-10 sm:py-14">
+    <div class="mx-auto w-full max-w-3xl px-6">
+        <div class="grid border-2 border-line sm:grid-cols-3" data-reveal>
+
+            <a href="{linkOne}" class="group flex flex-col gap-3 border-line p-6 transition-colors duration-200 hover:bg-panel max-sm:border-b-2 sm:border-r-2">
+                <span class="font-display text-[9px] tracking-wide text-faint uppercase">{labelOne}</span>
+                <span class="text-sm/6 font-semibold text-ink">{valueOne}</span>
+                <span class="mt-auto pt-1 font-display text-[9px] text-faint transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&gt;</span>
+            </a>
+
+            <a href="{linkTwo}" class="group flex flex-col gap-3 border-line p-6 transition-colors duration-200 hover:bg-panel max-sm:border-b-2 sm:border-r-2">
+                <span class="font-display text-[9px] tracking-wide text-faint uppercase">{labelTwo}</span>
+                <span class="text-sm/6 font-semibold text-ink">{valueTwo}</span>
+                <span class="mt-auto pt-1 font-display text-[9px] text-faint transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&gt;</span>
+            </a>
+
+            <a href="{linkThree}" target="_blank" rel="noopener" class="group flex flex-col gap-3 p-6 transition-colors duration-200 hover:bg-panel">
+                <span class="font-display text-[9px] tracking-wide text-faint uppercase">{labelThree}</span>
+                <span class="text-sm/6 font-semibold text-ink">{valueThree}</span>
+                <span class="mt-auto pt-1 font-display text-[9px] text-faint transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&gt;</span>
+            </a>
+
+        </div>
+    </div>
+</section>

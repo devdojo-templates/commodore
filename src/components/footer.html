@@ -1,0 +1,50 @@
+<Props
+    tagline="A personal blog running on sixty-four kilobytes of nostalgia."
+    copyright="© 2026 · Typed on a breadbin keyboard"
+/>
+<!--
+    The site-wide footer. The tagline and copyright line are editable from the
+    Layout tab (footer.yml); the link columns are plain markup — edit them here
+    once and they update on every page. SYS 64738 is the C64's reset command,
+    so naturally it takes you back to the top.
+-->
+<footer class="relative border-t-2 border-line">
+    <div class="mx-auto w-full max-w-3xl px-6 py-16 sm:py-20">
+        <div class="grid gap-12 sm:grid-cols-[1.5fr_1fr_1fr]">
+
+            <div>
+                <a href="/" aria-label="Homepage" class="inline-flex items-center gap-2.5">
+                    <span class="badge-stripes" aria-hidden="true"></span>
+                    <span class="font-display text-xs text-ink uppercase">Commodore</span>
+                </a>
+                <p class="mt-5 max-w-[30ch] text-sm/7 text-muted">{tagline}</p>
+                <p class="mt-6 text-[11px] font-semibold tracking-[0.2em] text-faint uppercase">Ready. <span class="cursor-blink" aria-hidden="true"></span></p>
+            </div>
+
+            <nav aria-label="Site">
+                <p class="font-display text-[10px] tracking-wide text-faint uppercase">Site</p>
+                <ul role="list" class="mt-5 flex flex-col gap-3 text-[13px] font-medium tracking-[0.1em] uppercase">
+                    <li><a href="/" class="text-muted transition-colors duration-150 hover:bg-ink hover:text-canvas">Home</a></li>
+                    <li><a href="/writings" class="text-muted transition-colors duration-150 hover:bg-ink hover:text-canvas">Writings</a></li>
+                    <li><a href="/projects" class="text-muted transition-colors duration-150 hover:bg-ink hover:text-canvas">Projects</a></li>
+                    <li><a href="/now" class="text-muted transition-colors duration-150 hover:bg-ink hover:text-canvas">Now</a></li>
+                </ul>
+            </nav>
+
+            <nav aria-label="Elsewhere">
+                <p class="font-display text-[10px] tracking-wide text-faint uppercase">Elsewhere</p>
+                <ul role="list" class="mt-5 flex flex-col gap-3 text-[13px] font-medium tracking-[0.1em] uppercase">
+                    <li><a href="https://twitter.com/tnylea" target="_blank" rel="noopener" class="text-muted transition-colors duration-150 hover:bg-ink hover:text-canvas">X / Twitter</a></li>
+                    <li><a href="https://github.com/tnylea" target="_blank" rel="noopener" class="text-muted transition-colors duration-150 hover:bg-ink hover:text-canvas">GitHub</a></li>
+                    <li><a href="https://devdojo.com" target="_blank" rel="noopener" class="text-muted transition-colors duration-150 hover:bg-ink hover:text-canvas">DevDojo</a></li>
+                </ul>
+            </nav>
+
+        </div>
+
+        <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t-2 border-line pt-8">
+            <p class="text-xs text-faint">{copyright}</p>
+            <a href="#" class="text-xs font-semibold tracking-[0.15em] text-faint uppercase transition-colors duration-150 hover:bg-ink hover:text-canvas">SYS 64738 ↑</a>
+        </div>
+    </div>
+</footer>

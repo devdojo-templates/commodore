@@ -1,0 +1,13 @@
+# The visual editor's contract for components/footer.html — these fields
+# surface under the Layout tab.
+title: Footer
+description: The site-wide footer — brand column, link columns, and the legal line with the SYS 64738 reset
+fields:
+    tagline:
+        type: textarea
+        label: Tagline
+        default: "A personal blog running on sixty-four kilobytes of nostalgia."
+    copyright:
+        type: text
+        label: Copyright line
+        default: "© 2026 · Typed on a breadbin keyboard"

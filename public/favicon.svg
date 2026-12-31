@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <!-- The monitor: periwinkle border, blue screen, a blinking block cursor mid-thought -->
+    <rect width="64" height="64" fill="#7869C4"/>
+    <rect x="9" y="9" width="46" height="46" fill="#40318D"/>
+    <rect x="16" y="17" width="20" height="4" fill="#A79BE4"/>
+    <rect x="16" y="27" width="28" height="4" fill="#A79BE4"/>
+    <rect x="16" y="38" width="9" height="11" fill="#F2F0FF"/>
+</svg>

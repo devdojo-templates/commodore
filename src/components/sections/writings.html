@@ -1,0 +1,40 @@
+<Props
+    eyebrow="Disk directory"
+    heading="Latest writings"
+    allText="List all"
+    allLink="/writings"
+    limit="3"
+    items
+/>
+<!--
+    The latest writings, read from src/data/collections/posts.json —
+    newest first, capped at the limit. Add a post by dropping its page into
+    pages/post/ and its entry into the collection; this list updates itself.
+-->
+<section id="writings" class="py-14 sm:py-20">
+    <div class="mx-auto w-full max-w-3xl px-6">
+
+        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-reveal>
+            <div>
+                <p class="text-[11px] font-semibold tracking-[0.2em] text-faint uppercase">{eyebrow}</p>
+                <h2 class="mt-4 font-display text-lg/relaxed text-ink uppercase sm:text-xl/relaxed">{heading}</h2>
+            </div>
+            <a href="{allLink}" class="text-[11px] font-bold tracking-[0.2em] text-faint uppercase transition-colors duration-150 hover:bg-ink hover:text-canvas">{allText} →</a>
+        </div>
+
+        <div class="mt-10 border-t-2 border-line">
+            <Foreach items="item">
+                <Break condition="loop.iteration > limit" />
+                <a href="{item.href}" class="group grid gap-3 border-b-2 border-line py-7 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-6" data-reveal>
+                    <span class="font-display text-[10px]/7 text-faint" aria-hidden="true">{item.num}</span>
+                    <span>
+                        <span class="-mx-1 inline px-1 text-base/7 font-bold text-ink transition-colors duration-150 group-hover:bg-ink group-hover:text-canvas sm:text-[17px]/8">{item.title}</span>
+                        <span class="mt-2.5 block max-w-[60ch] text-sm/7 text-muted">{item.description}</span>
+                    </span>
+                    <span class="text-[11px]/7 font-semibold tracking-[0.15em] whitespace-nowrap text-faint uppercase">{item.date}</span>
+                </a>
+            </Foreach>
+        </div>
+
+    </div>
+</section>
